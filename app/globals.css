@@ -1,4 +1,9 @@
 :root {
+  --primary: #2563eb;
+  --secondary: #64748b;
+  --accent: #f59e0b;
+  --dark: #1e293b;
+  --light: #f8fafc;
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -19,7 +24,7 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -35,8 +40,182 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark mode styles */
+[data-bs-theme="dark"] {
+  --background: #0f172a;
+  --foreground: #e2e8f0;
+  --dark: #1e293b;
+  --light: #334155;
+}
+
+[data-bs-theme="dark"] body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+[data-bs-theme="dark"] .bg-light {
+  background-color: var(--dark) !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: #94a3b8 !important;
+}
+
+[data-bs-theme="dark"] .card {
+  background-color: var(--dark);
+  border-color: #334155;
+}
+
+[data-bs-theme="dark"] .text-dark {
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .bg-white {
+  background-color: var(--dark) !important;
+}
+
+[data-bs-theme="dark"] .bg-body-tertiary {
+  background-color: var(--dark) !important;
+}
+
+/* Custom Styles */
+.hero-overlay {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+}
+
+.custom-card {
+  transition: all 0.3s ease;
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.custom-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+}
+
+.btn-custom {
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  border: none;
+  border-radius: 25px;
+  padding: 10px 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.btn-custom:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+  color: white;
+}
+
+.text-gradient {
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* For Contact Section */
+#contact{
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(/images/map.jpg);
+  background-size: cover;       
+  background-repeat: no-repeat;  
+  background-position: center; 
+  color: white;
+}
+
+/* For Footer */
+#footer {
+  background: var(--dark);
+  color: white;
+}
+
+#footer ul li a{
+  color: #cbd5e1;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+#footer ul li a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.social-icon {
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+  color: var(--accent) !important;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Statistics animation */
+.counter-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Testimonial avatar fallback */
+.avatar-fallback {
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  color: white;
+  font-weight: bold;
+}
+
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem !important;
+  }
+  
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
   }
 }
